@@ -14,7 +14,8 @@
        assets/geo/boundaries.json, a state of its country from
        assets/geo/states.json or a place their notes name, or close outside it,
        draws the smallest such boundary instead, and the country around it
-       becomes the locator beside it.
+       becomes the locator beside it. A photo inside one state is never close
+       outside another, so the photos of two states draw their country.
 
        Each map names the cells of its photos, which is how the caller sets
        every photo on exactly one map. The answer depends on the coordinates
@@ -229,14 +230,29 @@
     {{- $candidates = $candidates | append (partial "boundarysize.html"
         (dict "feature" (partialCached "note.html" . .) "weight" 1.0)) -}}
   {{- end -}}
+  {{- /* whether each photo lies inside a state of the country */ -}}
+  {{- $states := where $candidates "country" $country.properties.ISO_A2 -}}
+  {{- $housed := slice -}}
+  {{- range $p := $points -}}
+    {{- $inside := false -}}
+    {{- range $states -}}
+      {{- if partial "within-reach.html" (dict "lat" $p.lat "long" $p.long "boundary" .feature "reach" 0.0) -}}
+        {{- $inside = true -}}
+        {{- break -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $housed = $housed | append $inside -}}
+  {{- end -}}
   {{- $held := false -}}
   {{- $heldReach := 0.0 -}}
   {{- range sort (where $candidates "area" "lt" $landArea) "area" -}}
     {{- $boundary := .feature -}}
     {{- $reach := mul site.Params.map.boundary.margin .size -}}
+    {{- $state := ne .country "" -}}
     {{- $all := true -}}
-    {{- range $points -}}
-      {{- if not (partial "within-reach.html" (dict "lat" .lat "long" .long "boundary" $boundary "reach" $reach)) -}}
+    {{- range $i, $p := $points -}}
+      {{- if not (partial "within-reach.html" (dict "lat" .lat "long" .long "boundary" $boundary
+          "reach" (cond (and $state (index $housed $i)) 0.0 $reach))) -}}
         {{- $all = false -}}
         {{- break -}}
       {{- end -}}
