@@ -7,18 +7,16 @@
     gap: 0.1rem;
 }
 
-/* the same box and the same color as the toggle beside it, so the two sit on
-   one line and offer the same target. The indent gives back what the tracking
-   adds after the last letter and would otherwise push the pair off center */
+/* the same height and the same color as the toggle beside it, so the two sit
+   on one line. The name of a language is wider, so the target only starts at
+   the width of the toggle */
 
 .lang {
     display: grid;
     place-items: center;
-    width: var(--target);
+    min-width: var(--target);
     height: var(--target);
     font: 600 0.95rem / 1 var(--font-body);
-    letter-spacing: 0.1em;
-    text-indent: 0.1em;
 }
 
 .toggle {

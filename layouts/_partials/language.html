@@ -6,6 +6,6 @@
   {{- with where $page.Translations "Language.Lang" .Language.Lang }}{{ $target = index . 0 }}{{ end -}}
   {{- if ne .Language.Lang site.Language.Lang }}
     <a class="lang" href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale }}"
-       aria-label="{{ i18n "language" (dict "name" .Language.Label) }}">{{ .Language.Lang | upper }}</a>
+       lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
   {{- end -}}
 {{- end -}}
