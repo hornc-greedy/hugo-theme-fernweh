@@ -39,7 +39,7 @@
     display: grid;
     & > * {
         grid-area: 1 / 1;
-        /* auto margins from .wrap would shrink a grid item to its content and centre it */
+        /* auto margins from .wrap would shrink a grid item to its content and center it */
         width: 100%;
     }
 }

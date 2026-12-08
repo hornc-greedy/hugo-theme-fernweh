@@ -4,7 +4,7 @@ import type * as Leaflet from 'leaflet'
 const maskOpacity = 0.7
 
 /**
- * Paints everything outside a country over in the page colour and draws the
+ * Paints everything outside a country over in the page color and draws the
  * country's outline. Hands back what shows or hides the paint and the outline,
  * the outline with the paint unless told otherwise.
  */

@@ -168,9 +168,9 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
             thumb.ariaCurrent = n === i ? 'true' : null
         })
         current = i
-        centre(still ? 'instant' : 'smooth')
+        center(still ? 'instant' : 'smooth')
         align()
-        // the neighbours wait for the photo in front of them, each of them would
+        // the neighbors wait for the photo in front of them, each of them would
         // take a third of the line
         void img.decode().then(
             () => {
@@ -178,11 +178,11 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
                     return
                 }
                 for (const n of [i - 1, i + 1]) {
-                    const neighbour = shots[around(n)] as Shot
+                    const neighbor = shots[around(n)] as Shot
                     const ahead = new Image()
                     ahead.sizes = '100vw'
-                    ahead.srcset = neighbour.cuts
-                    ahead.src = neighbour.href
+                    ahead.srcset = neighbor.cuts
+                    ahead.src = neighbor.href
                 }
             },
             () => undefined
@@ -190,8 +190,8 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
     }
 
     // the thumbnail of the photo shown stands in the middle of the strip. A closed
-    // dialog has no scroll position, so opening centres the thumbnail once more
-    function centre(behavior: ScrollBehavior): void {
+    // dialog has no scroll position, so opening centers the thumbnail once more
+    function center(behavior: ScrollBehavior): void {
         thumbs[current]?.scrollIntoView({ behavior, inline: 'center', block: 'nearest' })
     }
 
@@ -212,7 +212,7 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
                 .catch(() => undefined)
         }
         dialog.showModal()
-        centre('instant')
+        center('instant')
         align()
     }
 
@@ -252,9 +252,9 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
         }
     })
 
-    // a hidden strip cannot scroll, so it is centred again once it is back
+    // a hidden strip cannot scroll, so it is centered again once it is back
     addEventListener('resize', () => {
-        centre('instant')
+        center('instant')
         align()
     })
     // the strip settles late, and the room for the photo is what it leaves over

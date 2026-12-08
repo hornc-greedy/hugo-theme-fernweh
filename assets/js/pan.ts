@@ -29,7 +29,7 @@ const pan = (target: Leaflet.Map, [x, y]: Leaflet.PointTuple): void => {
     target.panBy([x * s, y * s], { duration: 0.25 })
 }
 
-/** the arrows in the corner of a map, labelled with the page's wording */
+/** the arrows in the corner of a map, labeled with the page's wording */
 export const panControl = (wording: PanWording): Leaflet.Control => {
     const control = new L.Control({ position: 'bottomright' })
     control.onAdd = (map) => {

@@ -21,9 +21,9 @@
        every photo on exactly one map. The answer depends on the coordinates
        alone and not on the language of the page, which is why the caller asks
        for it through partialCached. */ -}}
-{{- /* kilometres in a degree of latitude */ -}}
+{{- /* kilometers in a degree of latitude */ -}}
 {{- $km := 111.2 -}}
-{{- /* how far apart in kilometres the parts of one map may lie */ -}}
+{{- /* how far apart in kilometers the parts of one map may lie */ -}}
 {{- $apart := 100.0 -}}
 {{- $cells := .cells -}}
 {{- $features := (resources.Get "geo/countries.json" | transform.Unmarshal).features -}}
@@ -63,7 +63,7 @@
     {{- end -}}
   {{- end -}}
   {{- if not $match -}}
-    {{- /* squared kilometres, a degree of latitude at the most */ -}}
+    {{- /* squared kilometers, a degree of latitude at the most */ -}}
     {{- $minDistance := mul $km $km -}}
     {{- range $c, $country := $features -}}
       {{- range $i, $pb := $country.properties.boxes -}}

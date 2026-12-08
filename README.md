@@ -6,7 +6,7 @@ the country, drawn from the coordinates the cameras wrote into the pictures.
 
 [![Check](https://github.com/hornc-greedy/hugo-theme-fernweh/actions/workflows/check.yml/badge.svg)](https://github.com/hornc-greedy/hugo-theme-fernweh/actions/workflows/check.yml)
 [![Hugo](https://img.shields.io/badge/Hugo-0.158.0%2B-FF4088?logo=hugo&logoColor=white)](https://gohugo.io)
-[![Licence](https://img.shields.io/badge/licence-MIT-blue)](https://github.com/hornc-greedy/hugo-theme-fernweh/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/hornc-greedy/hugo-theme-fernweh/blob/main/LICENSE)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-31C653)
 
 ![An entry with its album](https://raw.githubusercontent.com/hornc-greedy/hugo-theme-fernweh/main/images/screenshot.png)
@@ -15,7 +15,7 @@ the country, drawn from the coordinates the cameras wrote into the pictures.
 | --- | --- |
 | **Example site** | [`exampleSite/`](https://github.com/hornc-greedy/hugo-theme-fernweh/tree/main/exampleSite), three journeys in English and German |
 | **Needs** | Hugo 0.158.0 or newer, for the metadata a photo carries and the name of a language |
-| **Licence** | MIT, and the bundled work under [its own terms](#licences) |
+| **License** | MIT, and the bundled work under [its own terms](#licenses) |
 
 ---
 
@@ -27,7 +27,7 @@ the country, drawn from the coordinates the cameras wrote into the pictures.
 - **A lightbox of its own**, keyboard and screen reader included
 - **A map per region** a journey touches, the one with most photos first
 - **Two languages or one**, every word of the interface in `i18n/`
-- **Light and dark**, an accent colour to pick, a page tinted by its own picture
+- **Light and dark**, an accent color to pick, a page tinted by its own picture
 - **Nothing fetched at run time**, no CDN, no tracker, no build step of your own
 
 ---
@@ -286,7 +286,7 @@ must come out without a single warning:
 hugo --source exampleSite --themesDir ../.. --theme hugo-theme-fernweh
 ```
 
-## Licences
+## Licenses
 
 The theme is MIT. It ships three pieces of other people's work:
 
