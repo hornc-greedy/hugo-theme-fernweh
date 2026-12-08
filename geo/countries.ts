@@ -1,5 +1,5 @@
 // Natural Earth's outlines, cut down to what the map needs. Kept apart from
-// fetch.ts so it can be tested without reaching for the network.
+// fetch.ts so its tests need no network.
 /** longitude, latitude, and whatever else a position carries */
 export type Position = number[]
 /** a closed line of positions */
@@ -49,8 +49,8 @@ const thin = (line: Ring, tolerance: number): Ring => {
 
 /**
  * A ring with the points left out that stray less than `tolerance` degrees from
- * the line through their neighbors. A closed ring ends where it starts, so it
- * is split at the point furthest from its start and both halves are thinned.
+ * the line through their neighbors. A closed ring ends where it starts, so this
+ * splits it at the point furthest from its start and thins both halves.
  */
 export const simplify = (ring: Ring, tolerance: number): Ring => {
     const [x0, y0] = ring[0] as [number, number]
@@ -86,7 +86,7 @@ export const bbox = (ring: Ring): Box => {
     return [south, west, north, east]
 }
 
-/** the box that holds all of them */
+/** the box that holds them all */
 export const enclose = (boxes: Box[]): Box =>
     boxes.reduce<Box>(
         (all, b) => [
@@ -135,7 +135,7 @@ export const convert = (source: { features: Feature[] }): Outlines => ({
             return []
         }
         // a box per part, not only per country: the map only has to draw the parts
-        // that hold a photo, and an island is ruled out by four comparisons
+        // that hold a photo, and four comparisons rule out an island
         const { coordinates, boxes } = parts(feature.geometry)
         return [
             {

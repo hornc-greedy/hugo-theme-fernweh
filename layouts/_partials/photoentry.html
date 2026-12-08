@@ -1,7 +1,7 @@
-{{- /* One photo, as the pages need it: what it measures, its color, when it
-       was taken and where, and the addresses of the sizes the pages serve.
-       A file beside an entry is cut and read by Hugo. A photo from a bucket
-       takes all of it from its note in the bucket. */ -}}
+{{- /* One photo, as the pages need it: what it measures, its color, its
+       capture time and place, and the addresses of the sizes the pages serve.
+       Hugo cuts and reads a file beside an entry. A photo from a bucket takes
+       everything from its note in the bucket. */ -}}
 {{- /* the sizes the pages serve, as the bucket names them */ -}}
 {{- $renditions := dict "small" 560 "medium" 1120 "pin" 128 "pinlarge" 440 -}}
 {{- $caption := .caption | default "" -}}
@@ -34,7 +34,7 @@
   {{- $sizes := site.Params.photos.sizes -}}
   {{- $key := strings.TrimSuffix ".webp" (strings.TrimPrefix (printf "%s/" site.Params.photos.origin) $url) -}}
   {{- $note := partialCached "note.html" $key $key -}}
-  {{- /* the cut sizes fit the picture into a box, so a portrait comes out
+  {{- /* the cut sizes fit the photo into a box, so a portrait comes out
          narrower than the box. The srcset has to name the width it really has */ -}}
   {{- $longest := math.Max $note.w $note.h -}}
   {{- $small := math.Min 1.0 (div (float $renditions.small) $longest) -}}

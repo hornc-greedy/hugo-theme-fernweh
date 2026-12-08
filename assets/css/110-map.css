@@ -1,7 +1,7 @@
 /* ── Map ───────────────────────────────────────────────────────────────── */
 
-/* leaflet.css is loaded after main.css, so a rule here that overrides it states
-   one class more */
+/* the page loads leaflet.css after main.css, so a rule here that overrides it
+   states one class more */
 
 #maps {
     display: grid;
@@ -59,14 +59,14 @@
     text-decoration: underline;
 }
 
-/* the script sets --pin, the size the picture is drawn at. The frame scales with
+/* the script sets --pin, the size it draws the photo at. The frame scales with
    it, two fixed pixels would take a fifth of the width of a twenty pixel pin */
 
 .photo-pin {
     margin: calc(-1 * (var(--pin) + var(--tip))) 0 0 calc(var(--pin) / -2);
 }
 
-/* the point under the picture, whose tip is the spot the photo was taken at */
+/* the point under the photo, whose tip marks where the camera stood */
 
 .photo-pin a::after {
     content: "";
@@ -99,7 +99,7 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
-/* leaflet.css gives a marker picture its natural width, which a thumbnail still
+/* leaflet.css gives a marker image its natural width, which a thumbnail still
    loading does not have */
 
 .leaflet-container .leaflet-marker-pane .photo-pin img {
@@ -144,8 +144,8 @@
 }
 
 /* the country a boundary lies in, small in the corner of its map, above the
-   mask and below the pins. The script gives the pane the width of the map, which
-   the drawing is measured against. The drawing is the button that shows the
+   mask and below the pins. The script gives the pane the width of the map, the
+   measure of the drawing. The drawing is the button that shows the
    whole country, pressed while the map shows it */
 
 .leaflet-locator-pane {
@@ -176,7 +176,7 @@
     }
     & svg {
         display: block;
-        /* the outline is drawn on the edge of the country, half of it outside */
+        /* the outline runs on the edge of the country, half of it outside */
         overflow: visible;
         inline-size: auto;
         block-size: auto;

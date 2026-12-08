@@ -4,7 +4,7 @@
        too small for the outlines, to the nearest part within a degree. Parts
        of one country whose photos lie less than 100 km apart share a map, so
        a hop between islands stays on one while Sardinia keeps its own. A part
-       less than 40 km across cannot be told apart on its own and draws in
+       less than 40 km across is too small to tell apart on its own and draws in
        every part of its country within 100 km, which puts Norderney on the map
        of Germany. A smaller part without photos that reaches into the box of a
        map joins the smallest such map, so Sicily stays whole beside the
@@ -28,8 +28,8 @@
 {{- $cells := .cells -}}
 {{- $features := (resources.Get "geo/countries.json" | transform.Unmarshal).features -}}
 {{- /* the boundaries of the project and the states of every country, each
-       with the size its margin is measured by. A state counts a quarter larger
-       than it is, so a boundary of your own wins over a state of about its
+       with the size that sets its margin. A state counts a quarter larger than
+       its real size, so a boundary of your own wins over a state of about its
        size. */ -}}
 {{- $boundaries := slice -}}
 {{- range $file, $weight := dict "geo/boundaries.json" 1.0 "geo/states.json" 1.25 -}}
@@ -203,8 +203,8 @@
   {{- end -}}
   {{- $photos := 0 -}}
   {{- range $g.cells -}}{{- $photos = add $photos (len .points) -}}{{- end -}}
-  {{- /* the numbers are collected, not the outlines: append unwraps a slice, and
-         a second outline cannot be appended to a list that holds one already */ -}}
+  {{- /* the loop collects the numbers, not the outlines: append unwraps a slice,
+         and cannot add a second outline to a list that holds one already */ -}}
   {{- $geometry := dict "type" "MultiPolygon"
       "coordinates" (apply $drawn "index" $country.geometry.coordinates ".") -}}
   {{- $entry := dict "keys" (apply $g.cells "index" "." "key") "photos" $photos -}}

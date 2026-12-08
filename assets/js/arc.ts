@@ -1,4 +1,4 @@
-/** How a map is set up for measuring a pin */
+/** The map settings that decide the size of a pin */
 export interface PinScale {
     /** the width of the map in pixels */
     width: number
@@ -8,7 +8,7 @@ export interface PinScale {
     largest: number
     /** the zoom the country fills the frame at */
     overview: number
-    /** how far the map can be zoomed in */
+    /** the deepest zoom of the map */
     maxZoom: number
     /** where the map stands now */
     zoom: number
@@ -16,7 +16,7 @@ export interface PinScale {
 
 /**
  * The size of a pin follows an arc: small in the overview, largest halfway in
- * where the surroundings are read, small again at full zoom where the exact
+ * where the reader takes in the surroundings, small again at full zoom where the exact
  * spot is. Both ends scale with the map rather than with pixels, so that a
  * pin cannot cover half a phone screen.
  */
@@ -61,8 +61,8 @@ const middle = (spots: Spot[]): Spot => ({
 
 /**
  * The heap belongs to the last zoom step alone. The pins are back to
- * their smallest there, and one still covers another only because the two
- * photographs were taken on one spot.
+ * their smallest there, and one still covers another only because the camera
+ * took the two photographs on one spot.
  */
 export const heaped = (scale: PinScale): boolean => scale.zoom >= scale.maxZoom
 
@@ -81,13 +81,10 @@ const gathered = <T extends Spot>(spots: T[], size: number): T[][] => {
 }
 
 /**
- * Photographs from one spot cover each other however far the map is zoomed in.
- * On the last zoom step the ones that still do are laid out as a block over the
- * middle of where they sat, edge to edge and in the order they were taken, as
- * many across as it takes for the block to come out square. Every picture is
- * then whole, however many share the spot. Before that a pin is meant to
- * cover its neighbors and nothing moves. The answer is the step every pin
- * takes.
+ * Photographs from one spot cover each other at any zoom. On the last zoom step
+ * the ones that still do form a square block over the middle of where they sat,
+ * edge to edge in the order of their capture time, so each shows whole. Before
+ * that pins may overlap and nothing moves. Returns the step every pin takes.
  */
 export const heap = <T extends Spot>(spots: T[], scale: PinScale): Map<T, Spot> => {
     if (!heaped(scale)) {

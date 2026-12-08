@@ -2,6 +2,7 @@
 // the map reads, in a project of your own. Once per boundary, the build needs no
 // network:
 //   node themes/fernweh/geo/boundary.ts Wien assets/geo/boundaries.json
+
 // Nominatim asks for one request a second and a name to reach you by.
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -24,7 +25,7 @@ const nominatim = async (endpoint: string, query: Record<string, string>): Promi
     return ((await response.json()) as { features: Feature[] }).features
 }
 
-// a coarse outline is enough to tell which place it is and how large
+// a coarse outline is enough to tell the place and its size
 const found = pick(
     await nominatim('search', { q: name, polygon_threshold: '0.01', limit: '5' }),
     name
