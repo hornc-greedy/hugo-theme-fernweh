@@ -1,8 +1,8 @@
-{{- /* Splits pictures into rows of about equal height. The number of rows comes
-       from the total shape of the album. Each row is then filled to the average
-       of what is still unplaced, and closed where that average is nearest, so
-       the last row is as full as the others instead of holding the remainder.
-       Takes the pictures, the shape a row should have and the fewest pictures a
+{{- /* Splits photos into rows of about equal height. The number of rows comes
+       from the total shape of the album. Each row then fills to the average of
+       what is still unplaced, and closes where that average is nearest, so the
+       last row is as full as the others instead of holding the rest.
+       Takes the photos, the shape a row should have and the fewest photos a
        row may hold. Returns every row with its shape. */ -}}
 {{- $items := .items -}}
 {{- $least := .least -}}

@@ -1,6 +1,6 @@
 // The states and provinces of every country from Natural Earth, simplified to
-// what the map of one of them can draw. Kept apart from fetch.ts so it can be
-// tested without the network.
+// what the map of one of them can draw. Kept apart from fetch.ts so its tests
+// need no network.
 import {
     enclose,
     type Feature,

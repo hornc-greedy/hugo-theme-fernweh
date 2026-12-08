@@ -1,6 +1,6 @@
 {{- /* The photos of a day. With a bucket configured they are the selection from
-       the front matter. Without one they are the pictures lying beside the
-       entry. A plain page has none. All in the order they were taken. */ -}}
+       the front matter. Without one they are the images lying beside the
+       entry. A plain page has none. All in the order of their capture time. */ -}}
 {{- $images := slice -}}
 {{- if site.Params.photos.origin -}}
   {{- range .Params.photos -}}

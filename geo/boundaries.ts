@@ -1,5 +1,5 @@
 // Administrative boundaries from OpenStreetMap, cut down the same way as the
-// countries. Kept apart from boundary.ts so it can be tested without the network.
+// countries. Kept apart from boundary.ts so its tests need no network.
 import { type Box, enclose, type Feature, type Outlines, type Part, parts } from './countries.ts'
 
 /** one boundary in the file the map reads */
@@ -18,7 +18,7 @@ export interface Boundary {
 
 /**
  * The first answer of a Nominatim search that is an administrative boundary
- * with an area, named the way it was asked for.
+ * with an area, named the way the search names it.
  */
 export const pick = (answers: Feature[], name: string): Boundary | undefined => {
     const found = answers.find(

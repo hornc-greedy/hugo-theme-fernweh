@@ -86,10 +86,10 @@ interface Pin {
     day: Day
     /** where it goes when it shares its spot with another pin */
     step: Spot
-    /** the two elements the pin is drawn from */
+    /** the two elements that make up the pin */
     link: HTMLAnchorElement
     image: HTMLImageElement
-    /** fetches the photo behind it, once, and says when it is there */
+    /** fetches the photo behind it, once, and says when it has arrived */
     fetch: (priority?: 'high' | 'low') => Promise<void>
 }
 
@@ -102,9 +102,9 @@ const fitPadding = 12
 /** the height of the flattest frame to its width, which a stopover always has */
 const flattest = 0.75
 /**
- * how far the bounds the map is held to reach past the visible box, as a share
+ * how far the bounds that hold the map reach past the visible box, as a share
  * of its size in each direction. Exactly the visible box makes Leaflet zoom in
- * a step to satisfy it
+ * a step to meet it
  */
 const boundsBuffer = 0.02
 
@@ -122,9 +122,8 @@ if (grid) {
         .then((r) => r.json() as Promise<MapData>)
         .then((data) => {
             // every located photograph of the journey, in the order the days run.
-            // A pin opens the view here instead of leading to the album, so the
-            // tap that opens it is the gesture a browser wants before it gives
-            // up its own bars
+            // A pin opens the view here instead of the album, so its tap counts as
+            // the gesture a browser wants before it gives up its bars
             const at = new Map<Photo, number>()
             const shots = data.days.flatMap((day) =>
                 day.photos.map((photo) => {
@@ -141,13 +140,12 @@ if (grid) {
             )
             const open = lightbox(shots, said)
 
-            // the map that is currently zoomed in, and therefore the one the arrow
-            // keys belong to. It is null again as soon as that map is back in the
-            // overview
+            // the map currently zoomed in, which the arrow keys belong to. Null
+            // again as soon as that map is back in the overview
             let active: Leaflet.Map | null = null
 
-            // measured before the maps are built, otherwise the second map is built
-            // against a width the first one changed
+            // measured before any map exists, otherwise the second map would start
+            // from a width the first one changed
             let available = grid.clientWidth
 
             const measure = (region: Region, box: HTMLElement): void => {
@@ -158,13 +156,11 @@ if (grid) {
                     box.style.height = `${Math.round(available * flattest)}px`
                     return
                 }
-                // a map takes the width it is given and the height that follows from
-                // the country. Only the extreme shapes are bounded, and relative to that
-                // width rather than to the window: a viewport-bound cap makes a tall
-                // country narrower than a round one standing right beside it. A tall one
-                // stops at twice the width, a wide one gets land above and below it
-                // instead of a sliver.
+                // a map takes the width it gets and the height of its country, up to
+                // twice the width. That limit follows the width, not the window, so a
+                // tall country never comes out narrower than a round one beside it
                 const scale = Math.min(available / x, (available * 2) / y)
+                // a wide country gets land above and below it instead of a sliver
                 box.style.height = `${Math.round(Math.max(y * scale, available * flattest))}px`
                 box.style.width = `${Math.round(x * scale)}px`
             }
@@ -174,7 +170,7 @@ if (grid) {
                 const canvas = document.createElement('div')
                 canvas.className = 'map-canvas'
                 box.append(canvas)
-                // a view has to exist before layers are added, otherwise the renderer
+                // a view has to exist before the layers, otherwise the renderer
                 // has no bounds yet when fitBounds pulls them in
                 const map = L.map(canvas, {
                     zoomControl: false,
@@ -216,13 +212,11 @@ if (grid) {
                 // the frame of the whole country, held there once the map has arrived
                 const fly = (whole: Leaflet.LatLngBounds): void => {
                     // Leaflet answers no further out than the floor it has, so the
-                    // floor is lifted first
+                    // floor goes up first
                     lift()
                     // out here a pin keeps its smallest size and stands over its spot,
                     // so the frame gives extra room only where a pin would reach past it,
-                    // above the northernmost one and beside the outermost ones. More
-                    // room lowers the zoom and moves the spots, so the fit is
-                    // measured again until no pin reaches past it
+                    // above the northernmost one and beside the outermost ones
                     const pin = Math.round(size(overview.zoom))
                     const view = map.getSize()
                     const padding = {
@@ -230,6 +224,8 @@ if (grid) {
                         paddingBottomRight: L.point(fitPadding, fitPadding)
                     }
                     let zoom: number
+                    // more room lowers the zoom and moves the spots, so the loop fits
+                    // again until no pin reaches past the frame
                     for (;;) {
                         zoom = map.getBoundsZoom(
                             whole,
@@ -291,7 +287,7 @@ if (grid) {
                     wide?.press(out(zoom))
                 }
 
-                // in the overview or nearer the map is held to the overview
+                // in the overview or nearer the floor keeps the map at the overview
                 const floor = (): void => {
                     map.setMinZoom(overview.zoom)
                     map.setMaxBounds(overview.bounds)
@@ -333,7 +329,7 @@ if (grid) {
                     frame.classList.toggle('heaped', heaped(scale(zoom)))
                 }
 
-                // the zoom is passed in, because during a flight the pins already
+                // the zoom comes in as an argument, because during a flight the pins already
                 // belong to the destination
                 const spread = (zoom: number): void => {
                     const spots = pins.map((pin) => {
@@ -366,7 +362,7 @@ if (grid) {
                 }
 
                 const place = (pin: Pin, zoom = map.getZoom()): void => {
-                    // switch sources when the small one would have to be stretched on this screen
+                    // switch sources when this screen would stretch the small one
                     const source =
                         Math.round(size(zoom)) * devicePixelRatio > pin.photo.thumbwidth
                             ? pin.photo.large
@@ -409,8 +405,8 @@ if (grid) {
                     for (const layer of tiles) {
                         layer.options.updateWhenZooming = zoom < map.getZoom()
                     }
-                    // every pin of a map measures the same, so the counter-scale is
-                    // worked out once instead of read back from each element
+                    // every pin of a map measures the same, so this works out the
+                    // counter-scale once instead of reading it back from each element
                     const held = size(map.getZoom()) / size(zoom)
                     grow(zoom)
                     spread(zoom)
@@ -457,7 +453,7 @@ if (grid) {
                         link.tabIndex = -1
                         const marker = L.marker([photo.lat, photo.long], {
                             keyboard: false,
-                            // built once, because a rebuilt icon cannot be animated
+                            // built once, because Leaflet cannot animate a rebuilt icon
                             icon: L.divIcon({
                                 html: link,
                                 className: 'photo-pin',
@@ -609,10 +605,10 @@ if (grid) {
                 settle()
 
                 const remeasure = (): void => {
-                    // a turn of the phone gives the frame another width, so the
-                    // country is fitted again. How far the reader had zoomed in
-                    // is kept, counted from the overview: that step is a
-                    // different one in the new frame
+                    // a turn of the phone gives the frame another width, so the map
+                    // fits the country again. It keeps how far the reader had zoomed
+                    // in, counted from the overview: that step is a different one in
+                    // the new frame
                     const kept = {
                         center: map.getCenter(),
                         steps: map.getZoom() - overview.zoom
@@ -637,7 +633,7 @@ if (grid) {
                 follow()
 
                 // registered only now: during fitBounds the overview zoom is not known
-                // yet, and every comparison against it would be answered wrongly
+                // yet, and every comparison against it would come out wrong
                 map.on('zoomend', () => {
                     if (building) {
                         return
@@ -690,8 +686,8 @@ if (grid) {
 
             panKeys(() => active)
 
-            // a phone that turns round changes every width the boxes were built
-            // from. The height alone changes when a browser bar slides in or out
+            // a turning phone changes every width the boxes came from. The
+            // height alone changes when a browser bar slides in or out
             // or a photo takes the screen, and measuring again would throw the
             // map back to its overview
             let pending: ReturnType<typeof setTimeout>

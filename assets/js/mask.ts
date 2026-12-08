@@ -19,8 +19,8 @@ export const mask = (
         [85, 180],
         [85, -180]
     ]
-    // every ring of every part, so a country inside another, such as Lesotho,
-    // is painted over
+    // every ring of every part, so the mask also covers a country inside
+    // another, such as Lesotho
     const holes = L.GeoJSON.coordsToLatLngs(geometry.coordinates, 2).flat()
     const cover = L.polygon([world, ...holes], {
         className: 'mask',

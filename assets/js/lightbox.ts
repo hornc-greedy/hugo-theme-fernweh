@@ -14,8 +14,8 @@ export type Wording = Record<'photo' | 'close' | 'previous' | 'next', string>
 
 /**
  * Builds the view once and hands back what opens it. The photographs come from
- * the caller: an album has them as tiles, a map as the data it is drawn from.
- * `closed` is told which one was open when the view went away.
+ * the caller: an album has them as tiles, a map as the data it draws from.
+ * `closed` receives the one that was open when the view went away.
  */
 export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) => void) => {
     const part = <K extends keyof HTMLElementTagNameMap>(
@@ -58,14 +58,14 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
     bar.append(strip, counter)
 
     // the caption fills its row and its column, so both take the measure of the
-    // photo. It is worked out from the entry rather than read off the picture,
-    // which would leave the caption at the wrong width until the photo is in
+    // photo. The entry gives that measure, since the image would leave the
+    // caption at the wrong width until the photo is in
     const align = (): void => {
         const shot = shots[current]
         if (!shot) {
             return
         }
-        // cleared first, or the room is measured against the frame of last time
+        // cleared first, or the room still counts the frame of last time
         figure.style.width = ''
         figure.style.gridTemplateRows = ''
         const ratio = shot.width / shot.height
@@ -106,8 +106,8 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
         return thumb
     })
 
-    // the strip is dragged sideways with the mouse, a finger keeps the browser's
-    // own scrolling
+    // the mouse drags the strip sideways, a finger keeps the browser's own
+    // scrolling
     let dragged = 0
 
     strip.addEventListener('pointerdown', (e) => {
@@ -231,7 +231,7 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
     previous.addEventListener('click', () => step(-1))
     following.addEventListener('click', () => step(1))
     dialog.addEventListener('click', (e) => {
-        // without a margin the space beside the picture belongs to the figure
+        // without a margin the space beside the photo belongs to the figure
         if (e.target === dialog || e.target === figure) {
             dialog.close()
         }
@@ -252,7 +252,7 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
         }
     })
 
-    // a hidden strip cannot scroll, so it is centered again once it is back
+    // a hidden strip cannot scroll, so this centers it again on its return
     addEventListener('resize', () => {
         center('instant')
         align()
@@ -260,8 +260,8 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
     // the strip settles late, and the room for the photo is what it leaves over
     new ResizeObserver(align).observe(bar)
 
-    // the browser does not zoom a photo inside a fullscreen dialog, so the
-    // gestures on it are handled here
+    // the browser does not zoom a photo inside a fullscreen dialog, so this
+    // code handles the gestures on it
     let scale = 1
     let taken = 1
     let span = 0
@@ -305,7 +305,7 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
     dialog.addEventListener(
         'touchstart',
         (e) => {
-            // a finger on the strip scrolls it, the photo stays where it is
+            // a finger on the strip scrolls it, the photo stays put
             onbar = bar.contains(e.target as Node)
             swipe = e.touches.length === 1 && !onbar
             const first = e.touches[0] as Touch
@@ -332,7 +332,7 @@ export const lightbox = (shots: Shot[], wording: Wording, closed?: (i: number) =
 
     // Leaflet turns touches into pointer events and listens for them on the
     // document, so a drag it began with the tap that opened the view would follow
-    // every swipe over the photo. A mouse passes, the strip is dragged with it.
+    // every swipe over the photo. A mouse passes, it drags the strip.
     dialog.addEventListener('pointermove', (e) => {
         if (e.pointerType !== 'mouse') {
             e.stopPropagation()

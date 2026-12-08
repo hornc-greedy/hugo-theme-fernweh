@@ -1,4 +1,4 @@
-# Started from the root of the theme, naming the folder it was cloned into:
+# Started from the root of the theme, naming the folder of the clone:
 #   hugo server --source exampleSite --themesDir ../.. --theme hugo-theme-fernweh
 
 baseURL = "https://example.com/"
@@ -24,8 +24,8 @@ disableKinds = ["taxonomy", "term"]
     short = "2. January"
     day = "2."
 
-# The map is drawn from the coordinates the cameras wrote into the photos, and
-# Hugo leaves GPS out of its metadata unless it is asked for.
+# The map draws from the coordinates the cameras wrote into the photos, and
+# Hugo leaves GPS out of its metadata unless the configuration asks for it.
 [imaging.meta]
   fields = ["GPS*", "Date*"]
 

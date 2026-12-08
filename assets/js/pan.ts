@@ -3,8 +3,8 @@ import type * as Leaflet from 'leaflet'
 type Dir = 'up' | 'left' | 'down' | 'right'
 
 /**
- * one step of the arrows on a map and of the arrow keys alike, in the order the
- * arrows are tabbed through
+ * one step of the arrows on a map and of the arrow keys alike, in the tab order
+ * of the arrows
  */
 const directions: Record<Dir, Leaflet.PointTuple> = {
     up: [0, -1],
@@ -59,8 +59,8 @@ export const panKeys = (active: () => Leaflet.Map | null): void => {
             return
         }
         const dir = e.key.replace('Arrow', '').toLowerCase()
-        // every other key is left to the page, and so is an arrow with alt, ctrl
-        // or meta, as in Leaflet's keyboard handler
+        // the page keeps every other key, and an arrow with alt, ctrl or meta
+        // too, as in Leaflet's keyboard handler
         if (e.altKey || e.ctrlKey || e.metaKey || !Object.hasOwn(directions, dir)) {
             return
         }

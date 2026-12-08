@@ -1,5 +1,5 @@
-// Leaflet is vendored and loaded as a plain script, so it lives on the global
-// object rather than being imported. The types come from @types/leaflet, which
+// The theme ships Leaflet itself and loads it as a plain script, so it lives on
+// the global object rather than in an import. The types come from @types/leaflet, which
 // a project that type-checks this theme brings along.
 import type * as Leaflet from 'leaflet'
 

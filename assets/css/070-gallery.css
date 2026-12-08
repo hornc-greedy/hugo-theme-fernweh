@@ -1,9 +1,9 @@
 /* ── Gallery ───────────────────────────────────────────────────────────── */
 
-/* Which pictures share a row is settled in the template, where their shapes are
-   known. Here a row divides its width among them in proportion to those shapes,
-   so every picture in a row comes out the same height and the row fills the
-   column to the edge. */
+/* The template decides which photos share a row, since it knows their shapes.
+   Here a row divides its width among them in proportion to those shapes, so
+   every photo in a row comes out the same height and the row fills the column
+   to the edge. */
 
 .gallery {
     --gap: 10px;
@@ -32,8 +32,8 @@
     display: flex;
     flex-direction: column;
     margin: 0;
-    /* the width a picture takes in its row follows its shape, hundredfold: a row
-       whose shares add up to less than one is left unfilled by flexbox */
+    /* the width a photo takes in its row follows its shape, hundredfold: flexbox
+       leaves a row whose shares add up to less than one unfilled */
     flex-grow: calc(var(--ar) * 100);
     flex-basis: 0;
 }
@@ -47,7 +47,7 @@
     cursor: zoom-in;
 }
 
-/* one or two pictures cannot fill the column without being blown up, so they
+/* one or two photos would have to grow too large to fill the column, so they
    take the height a full row would have and leave the rest of it empty */
 
 .row-loose .shot {
