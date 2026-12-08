@@ -1,7 +1,7 @@
 {{- /* A boundary as the map compares it: the feature, the code of its country
        if it is a state, its area for the order, scaled by `weight`, and its
-       longer side for the margin, both in kilometres. */ -}}
-{{- /* kilometres in a degree of latitude */ -}}
+       longer side for the margin, both in kilometers. */ -}}
+{{- /* kilometers in a degree of latitude */ -}}
 {{- $km := 111.2 -}}
 {{- $b := .feature.properties.box -}}
 {{- $cos := math.Cos (math.ToRadians (div (add (index $b 0) (index $b 2)) 2)) -}}

@@ -16,7 +16,7 @@ export interface Feature {
     geometry: { type: string; coordinates: Part[] | Part }
 }
 
-/** four decimals are about ten metres, which is finer than the map can draw */
+/** four decimals are about ten meters, which is finer than the map can draw */
 export const shorten = (part: Part): Part =>
     part.map((ring) => ring.map((point) => point.map((n) => Number(n.toFixed(4)))))
 
@@ -49,7 +49,7 @@ const thin = (line: Ring, tolerance: number): Ring => {
 
 /**
  * A ring with the points left out that stray less than `tolerance` degrees from
- * the line through their neighbours. A closed ring ends where it starts, so it
+ * the line through their neighbors. A closed ring ends where it starts, so it
  * is split at the point furthest from its start and both halves are thinned.
  */
 export const simplify = (ring: Ring, tolerance: number): Ring => {

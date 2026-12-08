@@ -69,7 +69,7 @@ interface Region {
     /** the days with photos on this map, each holding only those */
     days: Day[]
     bounds: Leaflet.LatLngBounds
-    /** its extent in projected metres */
+    /** its extent in projected meters */
     extent: { x: number; y: number }
     /** a stopover of few photos, drawn in a frame of its own */
     secondary: boolean

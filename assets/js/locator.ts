@@ -42,7 +42,7 @@ const drawing = (geometry: GeoJSON.MultiPolygon, center: Leaflet.LatLngTuple): S
 
 /**
  * Puts the country around a boundary in the corner of the boundary's map, in a
- * pane of its own between the mask and the pins. The drawing is a button labelled
+ * pane of its own between the mask and the pins. The drawing is a button labeled
  * `label` that calls `toggle`, and the locator hands back what marks it pressed
  * while the map shows the whole country.
  */

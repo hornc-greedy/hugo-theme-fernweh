@@ -86,7 +86,7 @@ const gathered = <T extends Spot>(spots: T[], size: number): T[][] => {
  * middle of where they sat, edge to edge and in the order they were taken, as
  * many across as it takes for the block to come out square. Every picture is
  * then whole, however many share the spot. Before that a pin is meant to
- * cover its neighbours and nothing moves. The answer is the step every pin
+ * cover its neighbors and nothing moves. The answer is the step every pin
  * takes.
  */
 export const heap = <T extends Spot>(spots: T[], scale: PinScale): Map<T, Spot> => {

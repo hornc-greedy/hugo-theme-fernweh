@@ -11,7 +11,7 @@ import {
     simplify
 } from './countries.ts'
 
-/** about a kilometre, a pixel on the map of a state */
+/** about a kilometer, a pixel on the map of a state */
 const tolerance = 0.01
 
 /** a closed ring of fewer than four positions is less than a triangle */

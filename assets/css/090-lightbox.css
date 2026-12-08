@@ -2,10 +2,10 @@
 
 .lightbox {
     /* a modal dialog fills the viewport itself, so the browser default of a
-       centred box with a border has to go */
+       centered box with a border has to go */
     width: 100%;
     max-width: 100%;
-    /* dvh, not per cent: a phone's browser bar slides in and out over the window */
+    /* dvh, not percent: a phone's browser bar slides in and out over the window */
     height: 100dvh;
     max-height: 100dvh;
     border: 0;
@@ -47,7 +47,7 @@ body:has(dialog[open]) {
 
 .lightbox figure {
     margin: 0;
-    /* the whole column, otherwise the centring shrinks it to the photo still in it
+    /* the whole column, otherwise the centering shrinks it to the photo still in it
        and the script measures that */
     width: 100%;
     display: grid;
